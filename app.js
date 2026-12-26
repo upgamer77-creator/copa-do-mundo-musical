@@ -26,7 +26,7 @@
     ]);
     if (mr.error) throw mr.error; if (pr.error) throw pr.error;
     allMatches = mr.data || []; participants = pr.data || [];
-    renderParticipants(); renderBracket();
+    renderParticipants(); await renderBracket();
     if (!allMatches.length) {
       $('duel').innerHTML = '<div class="empty">A Copa ainda não começou. O organizador precisa importar as 32 músicas e sortear os confrontos iniciais.</div>';
       $('round-label').textContent = rounds[0]; $('match-label').textContent = 'Aguardando o sorteio';
@@ -35,7 +35,7 @@
     const maxRound = Math.max(...allMatches.map(m => Number(m.round)));
     activeRound = Math.min(activeRound, maxRound);
     const list = currentMatches(); activeIndex = Math.min(activeIndex, Math.max(0, list.length-1));
-    $('advance-round').disabled = activeRound >= 3;
+    $('advance-round').disabled = activeRound >= 4;
     await renderMatch();
   }
   function renderParticipants() {
