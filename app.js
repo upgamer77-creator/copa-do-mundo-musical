@@ -5,6 +5,23 @@
   const $ = id => document.getElementById(id);
   const rounds = ['PRIMEIRA FASE','OITAVAS DE FINAL','QUARTAS DE FINAL','SEMIFINAIS','GRANDE FINAL'];
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const spotifyLinks = {
+    'Eu Te Seguro (Ao Vivo)': 'https://open.spotify.com/track/4V2rUOmaevK0C1bKAkeFf5',
+    'Posso Até Não Te Dar Flores': 'https://open.spotify.com/track/460wiqQRw27a2OHTCegXKF',
+    'Ignora (Ao Vivo)': 'https://open.spotify.com/track/7dNXSf4lS30n1lBfFavQK5',
+    'P do Pecado (Ao Vivo)': 'https://open.spotify.com/track/7EknynLJTt9YMm1HL37s5D',
+    'Tubarões (Ao Vivo)': 'https://open.spotify.com/track/6Emsu0BaMpG0ilZCRT8KHZ',
+    'Me Postou No Daily, Festa Do Big G': 'https://open.spotify.com/track/4ATO632UaFTJltxCbfBpHI',
+    'Sequência Feiticeira (Feat. MC Nito)': 'https://open.spotify.com/track/65TSH8ATuwnktVzSuR9s14',
+    'Gauchinha (Feat. MC Luuky)': 'https://open.spotify.com/track/3DbrjTOeZOiJviYLjuGudP',
+    'End of Beginning': 'https://open.spotify.com/track/3qhlB30KknSejmIvZZLjOD',
+    'Babydoll': 'https://open.spotify.com/track/7yNf9YjeO5JXUE3JEBgnYc',
+    'back to friends': 'https://open.spotify.com/track/0FTmksd2dxiE5e3rWyJXs6',
+    'Beauty and a Beat': 'https://open.spotify.com/track/190jyVPHYjAqEaOGmMzdyk',
+    'SWIM': 'https://open.spotify.com/track/5L9ppEm4Bq9fkrrAQ5c1Ib',
+    'Man I Need': 'https://open.spotify.com/track/0mYXRQpTGjaLJt1l9MY4ps',
+    'The Fate of Ophelia': 'https://open.spotify.com/track/0Gms8M0f1kJxAA2pXuLdtI'
+  };
   const spotifyId = url => (url || '').match(/track\/([A-Za-z0-9]+)/)?.[1];
   const makeId = () => (crypto?.randomUUID ? crypto.randomUUID() : `voter-${Date.now()}-${Math.random().toString(36).slice(2)}`);
   let voterId = localStorage.getItem('copa-voter-id');
