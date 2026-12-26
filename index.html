@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#08110b"><title>Copa do Mundo Musical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body><main class="shell">
+<header><div class="brand">♫ COPA DO MUNDO MUSICAL</div><span class="tag">32 MÚSICAS · 31 CONFRONTOS</span></header>
+<section class="hero"><p class="eyebrow">BRASIL × GLOBAL</p><h1>A batalha<br>das <em>músicas.</em></h1><p>Todos votam em todos os confrontos. As músicas vencedoras avançam até a grande final.</p></section>
+<section id="setup" class="panel"><h2>Entre na Copa</h2><p>Digite seu nome ou apelido. Ele aparecerá ao lado do voto em cada confronto.</p><div class="row"><input id="nickname" maxlength="24" autocomplete="nickname" placeholder="Seu nome ou apelido"><button id="join" class="primary">Entrar na Copa</button></div><div id="status" class="hint" role="status">Conectando ao campeonato…</div></section>
+<section id="game" class="hidden">
+  <div class="panel"><div class="topline"><div><small id="round-label">PRIMEIRA FASE</small><h2 id="match-label">Confronto</h2></div><span class="tag" id="score">0 votos</span></div>
+    <div id="duel" class="duel"></div>
+    <div class="vote-lists"><div><h3 id="count-a">0</h3><strong>Votos nesta música</strong><div id="votes-a"></div></div><div><h3 id="count-b">0</h3><strong>Votos nesta música</strong><div id="votes-b"></div></div></div>
+    <div class="bar"><span id="progress"></span></div><div class="row controls"><button id="back">← Anterior</button><button id="forward" class="primary">Próximo confronto →</button></div><p class="hint" id="vote-hint">Vote em todos os confrontos desta fase.</p>
+  </div>
+  <div class="panel"><div class="topline"><h2>Chaveamento</h2><button id="advance-round" class="primary">Encerrar fase e avançar</button></div><p class="hint">A próxima fase só é criada quando todos os participantes cadastrados votarem em todos os confrontos. Empates impedem o avanço.</p><div id="bracket" class="bracket"></div><div id="champion" class="champion hidden"></div></div>
+  <div class="panel"><h2>Participantes</h2><span id="participant-count" class="tag">0 participantes</span><div id="participants" class="people"></div></div>
+</section><footer>Votação coletiva em tempo real · Player oficial Spotify quando houver link de faixa</footer></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="config.js"></script><script src="app.js"></script></body></html>
